@@ -1,0 +1,508 @@
+<!-- @startingPoint section="Decks" subtitle="Full Part D presentation — 22 slides, real data" viewport="1280x720" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part D — Does Private AI Investment Drive Economic Growth?</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="slides.css">
+<link rel="stylesheet" href="partd.css">
+<link rel="stylesheet" href="partd-light.css">
+<style>
+  html, body { margin: 0; background: #FFFFFF; }
+  deck-stage:not(:defined) { visibility: hidden; }
+</style>
+</head>
+<body>
+<deck-stage width="1280" height="720">
+
+  <!-- ============================ 01 · TITLE ============================ -->
+  <section data-label="Title" data-screen-label="Title">
+    <div class="slide slide--title">
+      <div class="bg"></div>
+      <div class="inner">
+        <div class="kicker">
+          <span class="dot"></span>
+          <span class="eyebrow">MDM4U &middot; Data Management &middot; Statistical Investigation</span>
+        </div>
+        <h1>Does Private AI Investment Drive Economic Growth?</h1>
+        <p class="sub">A statistical analysis of 54 countries, 2013&ndash;2024</p>
+        <div class="meta">
+          <div class="item"><span class="k">Presenter</span><span class="v">Eric Kharitonov</span></div>
+          <div class="item"><span class="k">Course</span><span class="v">MDM4U</span></div>
+          <div class="item"><span class="k">Instructor</span><span class="v">Mrs. Ventrella</span></div>
+          <div class="item"><span class="k">Date</span><span class="v">June 6, 2026</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= 02 · SECTION: INTRO ======================= -->
+  <section data-label="Introduction">
+    <div class="slide slide--section">
+      <span class="eyebrow">Section</span>
+      <div class="num">01<span class="of"> / 05</span></div>
+      <hr class="accent-line">
+      <h1>Introduction</h1>
+      <p class="lead">The question, why it matters, and the variables behind the analysis.</p>
+    </div>
+  </section>
+
+  <!-- ===================== 03 · QUESTION + HYPOTHESIS ================== -->
+  <section data-label="Question &amp; Hypothesis">
+    <div class="slide slide--question">
+      <span class="eyebrow">Research Question</span>
+      <h1>Does a country&rsquo;s cumulative private AI investment correlate with its average GDP growth rate?</h1>
+      <hr class="accent-line">
+      <div class="grid">
+        <div class="qcard">
+          <div class="k">Why this question</div>
+          <p>It connects two massive topics — the rise of artificial intelligence and what makes national economies grow. If there exists a link, it matters for policy.</p>
+        </div>
+        <div class="qcard hyp">
+          <div class="k">Hypothesis</div>
+          <p>Countries that invest more in AI will tend to show <b>higher average GDP growth</b> &mdash; a positive correlation &mdash; because AI raises productivity and creates new industries.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 04 · IMPORTANCE / WHY STATS ================= -->
+  <section data-label="Why It Matters">
+    <div class="slide slide--prose">
+      <span class="eyebrow">Background &amp; Importance</span>
+      <h1>Why this matters &mdash; and why it needs statistics</h1>
+      <p class="lead">If higher AI investment is linked to stronger growth, it strengthens the case for policies that fund innovation, education, and digital infrastructure.</p>
+      <div class="points">
+        <div class="pt">
+          <h3>Real-world stakes</h3>
+          <p>Stronger growth driven by technology can mean more high-skilled jobs and higher incomes for communities.</p>
+        </div>
+        <div class="pt">
+          <h3>A general-purpose technology</h3>
+          <p>Economists compare AI to electricity or the internet &mdash; broad enough to reshape many industries at once.</p>
+        </div>
+        <div class="pt">
+          <h3>Why a statistical study</h3>
+          <p>The link can only be judged by collecting numerical data across many countries and testing it with correlation and regression.</p>
+        </div>
+        <div class="pt">
+          <h3>Prior evidence is mixed</h3>
+          <p>R&amp;D investment is broadly tied to growth <span class="cite">Griffith, 2000</span>, but AI-specific effects are new and unproven.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 05 · TERMS & VARIABLES ===================== -->
+  <section data-label="Variables &amp; Terms">
+    <div class="slide slide--terms">
+      <span class="eyebrow">Definitions</span>
+      <h1>Variables and key terms</h1>
+      <div class="termgrid">
+        <div class="term">
+          <div class="name">Private AI investment<span class="u">Independent &middot; US$ bn</span></div>
+          <p>Cumulative private-sector AI funding per country, 2013&ndash;2024, from the Stanford HAI AI Index. Excludes government budgets.</p>
+        </div>
+        <div class="term econ">
+          <div class="name">Avg GDP growth<span class="u">Dependent &middot; %</span></div>
+          <p>Mean annual real GDP growth, 2013&ndash;2024, from the World Bank&rsquo;s World Development Indicators.</p>
+        </div>
+        <div class="term pos">
+          <div class="name">GDP per capita<span class="u">Third variable &middot; US$</span></div>
+          <p>Economic output per person, 2024. Included as a possible common-cause factor behind any link.</p>
+        </div>
+        <div class="term">
+          <div class="name">Correlation <i>r</i></div>
+          <p>Measures the strength and direction of a linear relationship, from &minus;1 to +1. Near 0 means little linear link.</p>
+        </div>
+        <div class="term">
+          <div class="name">Determination <i>r</i><sup>2</sup></div>
+          <p>The share of variation in growth that a regression model explains. Ranges 0 to 1.</p>
+        </div>
+        <div class="term">
+          <div class="name">Outlier</div>
+          <p>A value far from the rest of the data &mdash; here, flagged when beyond 1.5&nbsp;&times;&nbsp;IQR from the quartiles.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================== 06 · SECTION: DATA & METHOD =================== -->
+  <section data-label="Data &amp; Method">
+    <div class="slide slide--section">
+      <span class="eyebrow">Section</span>
+      <div class="num">02<span class="of"> / 05</span></div>
+      <hr class="accent-line">
+      <h1>Data &amp; method</h1>
+      <p class="lead">Where the numbers come from, how they were assembled, and the sample they describe.</p>
+    </div>
+  </section>
+
+  <!-- ===================== 07 · THE DATASET ===================== -->
+  <section data-label="The Dataset">
+    <div class="slide slide--data">
+      <span class="eyebrow">Data Collection &middot; Secondary Data</span>
+      <h1>The dataset &mdash; 54 countries, four variables</h1>
+      <div class="grid">
+        <div class="vars">
+          <div class="vcard">
+            <div><div class="role">Independent</div><div class="u">US$ bn</div></div>
+            <div><div class="nm">Cumulative private AI investment</div><div class="src">Stanford HAI AI Index 2025 &mdash; private investment by country, 2013&ndash;2024.</div></div>
+          </div>
+          <div class="vcard econ">
+            <div><div class="role">Dependent</div><div class="u">%</div></div>
+            <div><div class="nm">Average annual GDP growth</div><div class="src">World Bank WDI &mdash; GDP growth (annual %), averaged 2013&ndash;2024.</div></div>
+          </div>
+          <div class="vcard pos">
+            <div><div class="role">Third variable</div><div class="u">US$</div></div>
+            <div><div class="nm">GDP per capita, 2024</div><div class="src">World Bank WDI &mdash; a possible common-cause factor.</div></div>
+          </div>
+        </div>
+        <div class="meta">
+          <div class="mh">Sample at a glance</div>
+          <div class="row"><span class="k">Countries collected</span><span class="v">54</span></div>
+          <div class="row"><span class="k">Complete AI-invest cases</span><span class="v">33</span></div>
+          <div class="row"><span class="k">Time span</span><span class="v">2013&ndash;2024</span></div>
+          <div class="row"><span class="k">Variables</span><span class="v">4</span></div>
+          <div class="row"><span class="k">Primary sources</span><span class="v">Stanford HAI &middot; World Bank</span></div>
+          <div class="row"><span class="k">Sampling</span><span class="v">Complete cases</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== 08 · SECTION: ONE-VARIABLE ANALYSIS ============== -->
+  <section data-label="One-Variable Analysis">
+    <div class="slide slide--section">
+      <span class="eyebrow">Section</span>
+      <div class="num">03<span class="of"> / 05</span></div>
+      <hr class="accent-line">
+      <h1>One-variable analysis</h1>
+      <p class="lead">The shape, centre, and spread of each variable on its own &mdash; before relating them.</p>
+    </div>
+  </section>
+
+  <!-- ===================== 09 · DIST: AI INVESTMENT ===================== -->
+  <section data-label="Distribution: AI Investment">
+    <div class="slide slide--dist">
+      <div class="left">
+        <span class="eyebrow">One-Variable &middot; AI Investment</span>
+        <h1>A handful of countries dominate spend</h1>
+        <div class="obs2">
+          <div class="ob"><span class="mk"></span><p><b>Heavy right skew.</b> 30 of 33 countries invested under $25B; two sit far beyond the rest.</p></div>
+          <div class="ob"><span class="mk"></span><p><b>Mean &gg; median.</b> The $22.9B mean is pulled far above the $3.0B median by the USA and China.</p></div>
+          <div class="ob neg"><span class="mk"></span><p><b>Three outliers</b> beyond 1.5&times;IQR: USA, China, and the UK.</p></div>
+        </div>
+        <div class="statchips">
+          <div class="sc"><span class="v">$22.9B</span><span class="l">Mean</span></div>
+          <div class="sc"><span class="v">$3.0B</span><span class="l">Median</span></div>
+          <div class="sc"><span class="v">$1.0B</span><span class="l">Mode</span></div>
+          <div class="sc"><span class="v">$469.9B</span><span class="l">Range</span></div>
+          <div class="sc"><span class="v">$83.0B</span><span class="l">Std dev</span></div>
+          <div class="sc"><span class="v">$8.0B</span><span class="l">IQR</span></div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="ptitle"><span class="t">Distribution of cumulative AI investment</span><span class="n">n = 33</span></div>
+        <div class="plot" data-chart="chart-ai-hist"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 10 · DIST: GDP GROWTH ===================== -->
+  <section data-label="Distribution: GDP Growth">
+    <div class="slide slide--dist">
+      <div class="left">
+        <span class="eyebrow">One-Variable &middot; GDP Growth</span>
+        <h1>Growth clusters between 1% and 3%</h1>
+        <div class="obs2">
+          <div class="ob econ"><span class="mk"></span><p><b>Centre near 2%.</b> Median 2.08%, mean 2.60% &mdash; a mild right skew.</p></div>
+          <div class="ob neg"><span class="mk"></span><p><b>Two outliers</b> by 1.5&times;IQR rule: Ukraine &minus;2.41% (low) and Ireland 7.6% (high).</p></div>
+          <div class="ob econ"><span class="mk"></span><p><b>IQR spans 2.00 pp</b> &mdash; Q1 1.46% to Q3 3.46%; middle half is fairly compact.</p></div>
+        </div>
+        <div class="statchips">
+          <div class="sc"><span class="v">2.60%</span><span class="l">Mean</span></div>
+          <div class="sc"><span class="v">2.08%</span><span class="l">Median</span></div>
+          <div class="sc"><span class="v">1.46%</span><span class="l">Q1</span></div>
+          <div class="sc"><span class="v">3.46%</span><span class="l">Q3</span></div>
+          <div class="sc"><span class="v">2.00%</span><span class="l">IQR</span></div>
+          <div class="sc"><span class="v">1.80%</span><span class="l">Std dev</span></div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="ptitle"><span class="t">Box plot &amp; histogram &mdash; average GDP growth</span><span class="n">n = 54</span></div>
+        <div class="plot" data-chart="chart-growth-box" style="flex:0 0 40%"></div>
+        <div class="plot" data-chart="chart-growth-hist"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== 11 · SECTION: TWO-VARIABLE ANALYSIS ============== -->
+  <section data-label="Two-Variable Analysis">
+    <div class="slide slide--section">
+      <span class="eyebrow">Section</span>
+      <div class="num">04<span class="of"> / 05</span></div>
+      <hr class="accent-line">
+      <h1>Two-variable analysis</h1>
+      <p class="lead">Relating investment to growth &mdash; scatter plots, correlation, regression, and the effect of outliers.</p>
+    </div>
+  </section>
+
+  <!-- =============== 12 · LINEAR REGRESSION — WITH vs WITHOUT OUTLIERS =============== -->
+  <section data-label="Outliers &amp; the Regression">
+    <div class="slide slide--vs">
+      <span class="eyebrow">Two-Variable &middot; Linear Regression &amp; Outliers</span>
+      <h1>Remove the two giants and the link disappears</h1>
+      <div class="vsgrid">
+        <div class="vspanel">
+          <div class="ptitle"><span class="t">All 33 countries &middot; line of best fit</span><span class="n">n = 33</span></div>
+          <div class="plot" data-chart="chart-scatter-main"></div>
+          <div class="vsfoot">
+            <div class="m"><span class="v" style="color:var(--accent-ai)">0.075</span><span class="l">r</span></div>
+            <div class="m"><span class="v">0.006</span><span class="l">R&sup2;</span></div>
+            <div class="cap"><b>&ycirc; = 0.00165x + 2.49.</b> A faint positive slope &mdash; held up entirely by the USA &amp; China.</div>
+          </div>
+        </div>
+        <div class="vspanel hi">
+          <div class="ptitle"><span class="t">USA &amp; China removed &middot; optimal fit</span><span class="n">n = 31</span></div>
+          <div class="plot" data-chart="chart-scatter-trim"></div>
+          <div class="vsfoot">
+            <div class="m"><span class="v" style="color:var(--accent-positive)">&minus;0.04</span><span class="l">r</span></div>
+            <div class="m"><span class="v">0.002</span><span class="l">R&sup2;</span></div>
+            <div class="cap"><b>Optimal model is flat (&ycirc; &asymp; 2.4).</b> No quadratic or cubic curve beats it &mdash; the link is gone.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============== 13 · SCATTER 2 + NON-LINEAR (QUADRATIC) REGRESSION =============== -->
+  <section data-label="Non-Linear Regression">
+    <div class="slide slide--reg">
+      <div class="left">
+        <span class="eyebrow">Two-Variable &middot; Non-Linear Model</span>
+        <h1>Does a curved model fit better?</h1>
+        <div class="eq">&ycirc; = &minus;0.0000765x&sup2; + 0.0366x + 2.24<span class="muted">Quadratic regression &middot; parabola of best fit</span></div>
+        <div class="obs2">
+          <div class="ob econ"><span class="mk"></span><p><b>The parabola lifts R&sup2; to 0.098</b> &mdash; a real gain over the linear 0.006.</p></div>
+          <div class="ob neg"><span class="mk"></span><p><b>But it only bends up for China and down for the USA</b> &mdash; it fits the outliers, not a trend.</p></div>
+        </div>
+        <div class="rstat">
+          <div class="s"><span class="v" style="color:var(--accent-econ)">0.098</span><span class="l">R&sup2; &middot; quadratic</span></div>
+          <div class="s"><span class="v" style="color:var(--text-muted)">0.006</span><span class="l">R&sup2; &middot; linear</span></div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="ptitle"><span class="t">GDP growth vs. AI investment &mdash; quadratic fit</span><span class="n">n = 33</span></div>
+        <div class="plot" data-chart="chart-scatter-quad"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 14 · OUTLIER SENSITIVITY ===================== -->
+  <section data-label="Outlier Sensitivity">
+    <div class="slide slide--sens">
+      <span class="eyebrow">Two-Variable &middot; Outliers</span>
+      <h1>Outliers control the correlation</h1>
+      <p class="sub">The USA ($471B, 2.5% growth) and China ($119B, 6.1%) are extreme leverage points. Removing them transforms the result &mdash; the named outliers, not a real trend, drive r.</p>
+      <div class="scen">
+        <div class="scard">
+          <div class="rh">All 33 countries</div>
+          <div class="rv">0.075</div>
+          <div class="rl">A weak positive correlation.</div>
+          <div class="mini"><div data-chart="chart-out-all" style="width:100%;height:100%"></div></div>
+        </div>
+        <div class="scard">
+          <div class="rh">USA removed &middot; n = 32</div>
+          <div class="rv">0.325</div>
+          <div class="rl">With the USA gone, China alone pulls the line into a moderate positive trend.</div>
+          <div class="mini" style="display:flex;align-items:center;justify-content:center;color:var(--text-muted);font-size:13px;text-align:center;line-height:1.5">One point can<br>flip the story</div>
+        </div>
+        <div class="scard hi">
+          <div class="rh">USA &amp; China removed &middot; n = 31</div>
+          <div class="rv">&minus;0.040</div>
+          <div class="rl">The relationship vanishes &mdash; even turns faintly negative.</div>
+          <div class="mini"><div data-chart="chart-out-trim" style="width:100%;height:100%"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 16 · INTERPOLATION / EXTRAPOLATION =========== -->
+  <section data-label="Interpolation &amp; Extrapolation">
+    <div class="slide slide--interp">
+      <div class="left">
+        <span class="eyebrow">Two-Variable &middot; Prediction</span>
+        <h1>Interpolation and extrapolation</h1>
+        <div class="work">
+          <div class="step">
+            <div class="lab">Linear model</div>
+            <div class="calc">&ycirc; = 0.00165x + 2.49</div>
+          </div>
+          <div class="step in">
+            <div class="lab">Interpolate &middot; x = $50B (within 1&ndash;471)</div>
+            <div class="calc">0.00165(50) + 2.49 = <span class="res">2.57%</span></div>
+          </div>
+          <div class="step ex">
+            <div class="lab">Extrapolate &middot; x = $1000B (beyond 471)</div>
+            <div class="calc">0.00165(1000) + 2.49 = <span class="res">4.14%</span></div>
+          </div>
+        </div>
+        <p class="caution"><b>Both predictions are unreliable.</b> With R&sup2; = 0.006 the line barely beats guessing the mean (2.52%). Extrapolating to $1000B has no data support and assumes a linear pattern the data never actually showed.</p>
+      </div>
+      <div class="panel">
+        <div class="ptitle"><span class="t">Predicting growth from the line of best fit</span><span class="n">n = 33</span></div>
+        <div class="plot" data-chart="chart-interp"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 16 · THIRD VARIABLE ===================== -->
+  <section data-label="Third Variable">
+    <div class="slide slide--reg">
+      <div class="left">
+        <span class="eyebrow">Common-Cause Factor</span>
+        <h1>The third variable: GDP per capita</h1>
+        <div class="eq">r = &minus;0.119<span class="muted">GDP per capita (2024) vs. average GDP growth &middot; n = 54</span></div>
+        <div class="obs2">
+          <div class="ob pos"><span class="mk"></span><p><b>Wealthier countries grew slightly slower</b> &mdash; consistent with economic convergence.</p></div>
+          <div class="ob"><span class="mk"></span><p><b>But richer countries invest more in AI</b> (r = 0.20), so wealth could be confounding the main link.</p></div>
+        </div>
+        <div class="rstat">
+          <div class="s"><span class="v" style="color:var(--accent-econ)">&minus;0.119</span><span class="l">Correlation r</span></div>
+          <div class="s"><span class="v" style="color:var(--accent-positive)">0.014</span><span class="l">R&sup2;</span></div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="ptitle"><span class="t">GDP per capita vs. average GDP growth</span><span class="n">n = 54</span></div>
+        <div class="plot" data-chart="chart-percapita"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 17 · CAUSATION & HIDDEN VARS =============== -->
+  <section data-label="Causation">
+    <div class="slide slide--cause">
+      <span class="eyebrow">Interpreting the Link</span>
+      <h1>Correlation is not causation</h1>
+      <div class="cgrid">
+        <div class="ccard">
+          <div class="h">Cause-and-effect</div>
+          <div class="flow">AI investment &rarr; growth</div>
+          <p>Plausible in theory, but effects take years to appear and cannot be isolated from everything else in an economy.</p>
+        </div>
+        <div class="ccard">
+          <div class="h">Common-cause</div>
+          <div class="flow">wealth &rarr; both</div>
+          <p>Rich economies can both afford AI and already have the infrastructure to grow &mdash; GDP per capita as a confounder.</p>
+        </div>
+        <div class="ccard">
+          <div class="h">Reverse causation</div>
+          <div class="flow">growth &rarr; AI investment</div>
+          <p>Fast-growing, large economies may simply attract more AI capital, pointing the arrow the other way.</p>
+        </div>
+      </div>
+      <div class="hidden">
+        <div class="k">Possible hidden &amp; extraneous variables</div>
+        <p><b>Education levels, the existing R&amp;D base, political stability, market size, and currency effects</b> all influence GDP growth and are not captured by AI investment alone.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 18 · SECTION: CONCLUSIONS ================== -->
+  <section data-label="Conclusions">
+    <div class="slide slide--section">
+      <span class="eyebrow">Section</span>
+      <div class="num">05<span class="of"> / 05</span></div>
+      <hr class="accent-line">
+      <h1>Conclusions &amp; reflections</h1>
+      <p class="lead">What the analysis shows, what limits it, and where the question goes next.</p>
+    </div>
+  </section>
+
+  <!-- ===================== 19 · CONCLUSIONS ===================== -->
+  <section data-label="What the Data Shows">
+    <div class="slide slide--concl">
+      <span class="eyebrow">Conclusions</span>
+      <h1>What the data does &mdash; and doesn&rsquo;t &mdash; show</h1>
+      <div class="list">
+        <div class="item"><span class="n">1</span><p><b>The hypothesis is not supported.</b> Only a very weak positive link appears (r&nbsp;=&nbsp;0.075); investment explains under 1% of the variation in growth.</p></div>
+        <div class="item"><span class="n">2</span><p><b>The result is outlier-driven.</b> The small correlation disappears (r&nbsp;=&nbsp;&minus;0.04) once the USA and China are removed.</p></div>
+        <div class="item"><span class="n">3</span><p><b>A curved model barely helps.</b> A quadratic fit explains a little more (R&sup2;&nbsp;=&nbsp;0.10), but only by bending toward the outliers.</p></div>
+        <div class="item"><span class="n">4</span><p><b>Correlation is not causation.</b> National wealth is a plausible common cause &mdash; and the arrow may point the other way.</p></div>
+      </div>
+      <div class="ext">
+        <div class="k">Extension question</div>
+        <p>Would AI investment measured as a percentage of GDP, rather than in absolute dollars, reveal a relationship that raw spending hides?</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 20 · LIMITATIONS & VALIDITY =============== -->
+  <section data-label="Limitations &amp; Validity">
+    <div class="slide slide--limits">
+      <span class="eyebrow">Assumptions, Limitations &amp; Validity</span>
+      <h1>What could undermine these conclusions</h1>
+      <div class="lgrid">
+        <div class="lcard"><div class="h"><span class="d"></span>Private investment only</div><p>Stanford figures exclude government AI budgets, so total national AI spend is understated.</p></div>
+        <div class="lcard"><div class="h"><span class="d"></span>Absolute, not relative</div><p>Raw US$ favours large economies; investment was not normalised by population or GDP.</p></div>
+        <div class="lcard"><div class="h"><span class="d"></span>Missing data</div><p>21 of 54 countries lack AI-investment figures; the complete-case sample may skew toward richer nations.</p></div>
+        <div class="lcard"><div class="h"><span class="d"></span>Mismatched years</div><p>R&amp;D %-of-GDP uses each country&rsquo;s latest 2020&ndash;2023 value, not one fixed year.</p></div>
+        <div class="lcard"><div class="h"><span class="d"></span>Currency effects</div><p>GDP figures in US$ shift with exchange rates, independent of real income.</p></div>
+        <div class="lcard"><div class="h"><span class="d"></span>Short, noisy window</div><p>Twelve years and one technology cannot isolate AI&rsquo;s effect from the wider economy.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 21 · EXTENSION QUESTIONS ================== -->
+  <section data-label="Extension Questions">
+    <div class="slide slide--prose">
+      <span class="eyebrow">Further Research</span>
+      <h1>Where this question goes next</h1>
+      <p class="lead">Three follow-up studies that could test whether a real AI&ndash;growth link is hiding beneath the noise.</p>
+      <div class="points">
+        <div class="pt">
+          <h3>Normalise the measure</h3>
+          <p>Would AI investment as a <b>% of GDP</b> reveal a relationship that absolute dollars hide?</p>
+        </div>
+        <div class="pt">
+          <h3>Add a time lag</h3>
+          <p>Does AI investment predict growth <b>3&ndash;5 years later</b>, rather than in the same period?</p>
+        </div>
+        <div class="pt">
+          <h3>Control for R&amp;D</h3>
+          <p>Holding total <b>R&amp;D %-of-GDP</b> constant, does AI investment add any explanatory power?</p>
+        </div>
+        <div class="pt">
+          <h3>Widen the lens</h3>
+          <p>Would measuring <b>productivity</b> or <b>employment</b>, not just GDP, capture AI&rsquo;s impact better?</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 22 · BIBLIOGRAPHY ===================== -->
+  <section data-label="Bibliography">
+    <div class="slide slide--bib">
+      <span class="eyebrow">References &middot; MLA</span>
+      <h1>Bibliography</h1>
+      <div class="cols">
+        <p class="ref">AI Index Steering Committee. <span class="src">The 2025 AI Index Report.</span> Stanford University Human-Centered Artificial Intelligence, 2025. hai.stanford.edu/ai-index/2025-ai-index-report.</p>
+        <p class="ref">AI Index Steering Committee. <span class="src">The 2026 AI Index Report.</span> Stanford University Human-Centered Artificial Intelligence, 2026. hai.stanford.edu/ai-index/2026-ai-index-report.</p>
+        <p class="ref">World Bank. <span class="src">GDP Growth (Annual %).</span> World Development Indicators, 2025. data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG.</p>
+        <p class="ref">World Bank. <span class="src">GDP per Capita (Current US$).</span> World Development Indicators, 2025. data.worldbank.org/indicator/NY.GDP.PCAP.CD.</p>
+        <p class="ref">World Bank. <span class="src">Research and Development Expenditure (% of GDP).</span> World Bank Open Data, Feb. 2025. data.worldbank.org/indicator/GB.XPD.RSDV.GD.ZS.</p>
+        <p class="ref">Organisation for Economic Co-operation and Development. <span class="src">Gross Domestic Spending on R&amp;D.</span> OECD Data, 30 Apr. 2026. oecd.org/en/data/indicators/gross-domestic-spending-on-r-d.html.</p>
+        <p class="ref">Griffith, Rachel. <span class="src">How Important Is Business R&amp;D for Economic Growth?</span> Institute for Fiscal Studies, Working Paper W00/01, 2000. ifs.org.uk/publications/how-important-business-rd-economic-growth.</p>
+        <p class="ref">Our World in Data. <span class="src">Research &amp; Development Spending as a Share of GDP.</span> 27 Feb. 2026. ourworldindata.org/grapher/research-spending-gdp.</p>
+      </div>
+    </div>
+  </section>
+
+</deck-stage>
+<script src="deck-stage.js"></script>
+<script src="charts.js"></script>
+</body>
+</html>

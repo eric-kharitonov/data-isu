@@ -1,0 +1,6 @@
+/* ============================================================
+   Webfonts — loaded from Google Fonts
+   Families: Inter (body + headings), DM Sans (display headings),
+   Sora (oversized data callouts). All sans-serif by design.
+   ============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Inter:wght@400;500;600;700;900&family=Sora:wght@600;700;800&display=swap');

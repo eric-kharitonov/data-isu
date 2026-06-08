@@ -1,0 +1,82 @@
+/* ============================================================
+   COLOR TOKENS — "Analyst briefing" dark palette
+   Bloomberg-terminal / Stanford-HAI-report mood.
+   Base values first, semantic aliases below.
+   ============================================================ */
+:root {
+  /* ---- Base neutrals (near-black navy, blue-tinted) ---- */
+  --navy-950: #0D1117; /* page background */
+  --navy-900: #11161D; /* deep panel */
+  --navy-850: #161B22; /* card surface */
+  --navy-800: #1C2230; /* raised card / hover */
+  --navy-700: #232B3A; /* inset / table stripe */
+  --navy-600: #2D3748; /* hairline-strong */
+
+  --ink-0:   #F4F7FA; /* pure heading white */
+  --ink-1:   #E8EDF2; /* primary text (off-white) */
+  --ink-2:   #AEB9C7; /* secondary text */
+  --ink-3:   #7A8699; /* muted / captions */
+  --ink-4:   #4A5468; /* faint / disabled */
+
+  /* ---- Accent ramps ---- */
+  --blue-300:  #93C5FD;
+  --blue-400:  #60A5FA; /* AI / tech accent (light) */
+  --blue-500:  #3B82F6; /* AI / tech accent (primary) */
+  --blue-600:  #2563EB;
+
+  --amber-300: #FCD34D;
+  --amber-400: #FBBF24; /* economics / growth accent (light) */
+  --amber-500: #F59E0B; /* economics / growth accent (primary) */
+
+  --green-300: #6EE7B7;
+  --green-400: #34D399; /* positive / growth */
+  --green-500: #10B981;
+
+  --red-300:   #FCA5A5;
+  --red-400:   #F87171; /* negative / decline / outlier flag */
+  --red-500:   #EF4444;
+
+  /* ---- Hairlines & lines ---- */
+  --line-faint:  rgba(232, 237, 242, 0.06);
+  --line-soft:   rgba(232, 237, 242, 0.10);
+  --line-strong: rgba(232, 237, 242, 0.16);
+  --grid-line:   rgba(232, 237, 242, 0.07); /* chart gridlines — very subtle */
+
+  /* ============================================================
+     SEMANTIC ALIASES — reference these in components & slides
+     ============================================================ */
+  --bg-page:        var(--navy-950);
+  --bg-panel:       var(--navy-900);
+  --surface-card:   var(--navy-850);
+  --surface-raised: var(--navy-800);
+  --surface-inset:  var(--navy-700);
+
+  --text-heading:   var(--ink-0);
+  --text-body:      var(--ink-1);
+  --text-secondary: var(--ink-2);
+  --text-muted:     var(--ink-3);
+  --text-faint:     var(--ink-4);
+
+  /* role-mapped accents */
+  --accent-ai:       var(--blue-500);   /* AI / technology */
+  --accent-ai-soft:  var(--blue-400);
+  --accent-econ:     var(--amber-500);  /* economics / GDP */
+  --accent-econ-soft:var(--amber-400);
+  --accent-positive: var(--green-400);  /* growth / good */
+  --accent-negative: var(--red-400);    /* decline / outlier */
+
+  /* chart data-series priority order: blue -> amber -> green -> red */
+  --series-1: var(--blue-500);
+  --series-2: var(--amber-500);
+  --series-3: var(--green-400);
+  --series-4: var(--red-400);
+
+  /* tinted fills for cards / badges (low-opacity accent washes) */
+  --fill-ai:       rgba(59, 130, 246, 0.14);
+  --fill-econ:     rgba(245, 158, 11, 0.14);
+  --fill-positive: rgba(52, 211, 153, 0.14);
+  --fill-negative: rgba(248, 113, 113, 0.14);
+
+  --border-card: var(--line-soft);
+  --border-strong: var(--line-strong);
+}

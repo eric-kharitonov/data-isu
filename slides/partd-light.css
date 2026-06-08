@@ -1,0 +1,146 @@
+/* ============================================================
+   partd-light.css — minimalist light theme for the Part D deck.
+   Loaded AFTER styles.css/slides.css/partd.css; overrides the dark
+   tokens with a near-monochrome printed-report palette.
+   One accent (blue) for section numbers, accent rules, observation
+   markers. Red kept ONLY for outlier dots (analytical meaning).
+   ============================================================ */
+
+:root {
+  /* surfaces — all white, no panels, no inset fills */
+  --bg-page:        #FFFFFF;
+  --bg-panel:       #FFFFFF;
+  --surface-card:   #FFFFFF;
+  --surface-raised: #FFFFFF;
+  --surface-inset:  #FFFFFF;
+
+  /* text ramp */
+  --text-heading:   #111827;
+  --text-body:      #4B5563;
+  --text-secondary: #4B5563;
+  --text-muted:     #9CA3AF;
+  --text-faint:     #9CA3AF;
+
+  /* single accent — blue. Remap former amber/green to neutral so any
+     stray reference stays monochrome rather than reintroducing color. */
+  --accent-ai:        #2563EB;
+  --accent-ai-soft:   #2563EB;
+  --accent-econ:      #2563EB;   /* was amber → accent blue */
+  --accent-econ-soft: #2563EB;
+  --accent-positive:  #111827;   /* was green → neutral ink */
+  --accent-negative:  #EF4444;   /* red retained for outlier meaning */
+
+  /* lines / borders */
+  --line-faint:   #F3F4F6;
+  --line-soft:    #E5E7EB;
+  --line-strong:  #D1D5DB;
+  --grid-line:    rgba(17,24,39,0.06);
+  --border-card:  #E5E7EB;
+  --border-strong:#D1D5DB;
+
+  /* kill every tinted fill + glow + shadow */
+  --fill-ai:       transparent;
+  --fill-econ:     transparent;
+  --fill-positive: transparent;
+  --fill-negative: transparent;
+  --glow-ai:       none;
+  --glow-econ:     none;
+  --shadow-card:   none;
+  --shadow-raised: none;
+}
+
+/* page + letterbox to white */
+html, body { background: #FFFFFF !important; }
+
+/* ---- title slide: drop grid texture, vignette, and dot glow ---- */
+.slide--title .bg { background-image: none; }
+.slide--title .bg::after { content: none; background: none; }
+.slide--title .kicker .dot { box-shadow: none; background: var(--accent-ai); }
+
+/* ---- section divider: plain, accent number only ---- */
+.slide--section .num { color: var(--accent-ai); }
+.slide--section .num .of { color: var(--text-faint); }
+
+/* ---- accent rules stay blue (allowed accent use) ---- */
+.accent-line, .accent-rule { background: var(--accent-ai); }
+
+/* ---- observation markers: ALL blue (single accent) ---- */
+.slide--chart .obs .ob .mk,
+.slide--chart .obs .ob.econ .mk,
+.slide--chart .obs .ob.pos .mk,
+.obs2 .ob .mk,
+.obs2 .ob.econ .mk,
+.obs2 .ob.pos .mk,
+.obs2 .ob.neg .mk { background: var(--accent-ai); }
+
+/* ---- prose slides: colored left rules → simple grey rule ---- */
+.slide--prose .pt,
+.slide--prose .pt:nth-child(2),
+.slide--prose .pt:nth-child(3),
+.slide--prose .pt:nth-child(4) { border-left-color: var(--line-soft); }
+
+/* ---- cards: white, hairline border, NO colored tops, NO fills ---- */
+.slide--data .vcard,
+.slide--data .vcard.econ,
+.slide--data .vcard.pos { border-top: 1px solid var(--border-card); background: #FFFFFF; }
+.slide--data .vcard .u,
+.slide--data .vcard.econ .u,
+.slide--data .vcard.pos .u { color: var(--accent-ai); }
+.slide--data .meta { background: #FFFFFF; }
+
+.slide--cause .ccard,
+.slide--cause .ccard:nth-child(2),
+.slide--cause .ccard:nth-child(3) { border-top: 1px solid var(--border-card); background: #FFFFFF; }
+.slide--cause .hidden { background: #FFFFFF; }
+.slide--cause .hidden .k { color: var(--text-muted); }
+
+.slide--vs .vspanel,
+.slide--vs .vspanel.hi { border-top: 1px solid var(--border-card); background: #FFFFFF; }
+
+/* ---- terms accent unit labels → single accent ---- */
+.slide--terms .term .name .u,
+.slide--terms .term.econ .name .u,
+.slide--terms .term.pos .name .u { color: var(--accent-ai); }
+
+/* ---- question / hypothesis cards: white, grey border, no tint ---- */
+.slide--question .qcard,
+.slide--question .qcard.hyp { background: #FFFFFF; border-color: var(--border-card); }
+.slide--question .qcard.hyp .k { color: var(--text-muted); }
+
+/* ---- distribution stat chips ---- */
+.statchips .sc .v { color: var(--text-heading); }
+
+/* ---- regression slide equation box + stat colors ---- */
+.slide--reg .left .eq { background: #FFFFFF; border-color: var(--border-card); }
+.slide--reg .left .rstat .s .v { color: var(--text-heading); }
+
+/* ---- outlier sensitivity cards: white, no green highlight ---- */
+.slide--sens .scard,
+.slide--sens .scard.hi { background: #FFFFFF; border-color: var(--border-card); }
+.slide--sens .scard.hi .rv { color: var(--text-heading); }
+.slide--sens .scard .mini { background: #FFFFFF; border-color: var(--line-soft); }
+
+/* ---- interpolation worked steps: neutral, no green/red borders ---- */
+.slide--interp .step,
+.slide--interp .step.in,
+.slide--interp .step.ex { background: #FFFFFF; border-left: 1px solid var(--border-card); }
+.slide--interp .step .calc .res,
+.slide--interp .step.ex .calc .res { color: var(--text-heading); }
+
+/* ---- limitations bullet dots → single accent ---- */
+.slide--limits .lcard .h .d { background: var(--accent-ai); }
+
+/* ---- conclusions: list numbers all blue, extension = grey rule ---- */
+.slide--concl .item .n,
+.slide--concl .item:nth-child(2) .n,
+.slide--concl .item:nth-child(3) .n,
+.slide--concl .item:nth-child(4) .n { color: var(--accent-ai); }
+.slide--concl .ext { background: #FFFFFF; border-left: var(--bw-accent) solid var(--line-strong); }
+.slide--concl .ext .k { color: var(--text-muted); }
+
+/* ---- chart panels: white card, hairline border, no shadow ---- */
+.panel, .slide--chart .chartcard { background: #FFFFFF; border: 1px solid var(--border-card); box-shadow: none; }
+.slide--chart .chartcard .ctitle .t, .panel .ptitle .t { color: var(--text-secondary); }
+
+/* ---- inline stat colors that were set via accent vars resolve through
+   the remap above; nothing further needed. ---- */

@@ -1,0 +1,48 @@
+/* ============================================================
+   TYPOGRAPHY TOKENS
+   Headings: DM Sans / Inter (bold, tight)
+   Body + labels: Inter
+   Oversized data callouts: Sora (extra-bold)
+   No serifs. No italic body.
+   ============================================================ */
+:root {
+  /* ---- Families ---- */
+  --font-display: 'DM Sans', 'Inter', system-ui, sans-serif; /* section + slide titles */
+  --font-body:    'Inter', system-ui, sans-serif;            /* body, labels, tables */
+  --font-data:    'Sora', 'Inter', system-ui, sans-serif;    /* big stat numbers */
+
+  /* ---- Weights (Sora ExtraBold = --w-data for callouts) ---- */
+  --w-regular: 400; /* @kind font */
+  --w-medium:  500; /* @kind font */
+  --w-semibold:600; /* @kind font */
+  --w-bold:    700; /* @kind font */
+  --w-black:   900; /* @kind font */
+  --w-data:    800; /* @kind font */
+
+  /* ---- Type scale (projector-safe; px @ 1280-wide slide) ---- */
+  --fs-display:   72px;  /* title-slide headline */
+  --fs-h1:        52px;  /* section number / slide title */
+  --fs-h2:        38px;  /* chart + card titles */
+  --fs-h3:        26px;  /* sub-titles */
+  --fs-lead:      22px;  /* lead paragraph */
+  --fs-body:      19px;  /* default body / observations */
+  --fs-label:     15px;  /* labels, axis text, captions */
+  --fs-micro:     12px;  /* eyebrow / small-caps tag */
+
+  /* ---- Data-callout scale (oversized) ---- */
+  --fs-stat-xl:   80px;
+  --fs-stat-lg:   64px;
+  --fs-stat-md:   48px;
+
+  /* ---- Line heights (tight=display/numbers, relaxed=bibliography) ---- */
+  --lh-tight:   1.04; /* @kind font */
+  --lh-snug:    1.18; /* @kind font */
+  --lh-normal:  1.5; /* @kind font */
+  --lh-relaxed: 1.65; /* @kind font */
+
+  /* ---- Letter spacing (eyebrow = small-caps tracking) ---- */
+  --ls-tight:   -0.02em; /* @kind font */
+  --ls-snug:    -0.01em; /* @kind font */
+  --ls-normal:  0; /* @kind font */
+  --ls-eyebrow: 0.14em; /* @kind font */
+}

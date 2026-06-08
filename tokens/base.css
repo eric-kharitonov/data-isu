@@ -1,0 +1,63 @@
+/* ============================================================
+   BASE — light reset + a few shared primitives for cards/slides.
+   Token files own the variables; this owns shared element defaults.
+   ============================================================ */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg-page);
+  color: var(--text-body);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-normal);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  color: var(--text-heading);
+  font-weight: var(--w-bold);
+  letter-spacing: var(--ls-snug);
+  line-height: var(--lh-snug);
+  margin: 0;
+  text-wrap: balance;
+}
+
+p { margin: 0; text-wrap: pretty; }
+
+/* Small-caps eyebrow used across slide types */
+.eyebrow {
+  font-family: var(--font-body);
+  font-size: var(--fs-micro);
+  font-weight: var(--w-semibold);
+  letter-spacing: var(--ls-eyebrow);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* Thin accent line motif (section headers, dividers) */
+.accent-rule {
+  height: var(--bw-accent);
+  width: 64px;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: var(--accent-ai);
+}
+
+/* Subtle data-grid texture for title / section backgrounds.
+   Pure CSS — two faint orthogonal line sets. */
+.grid-texture {
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 48px 48px, 48px 48px;
+}
+
+/* Radial vignette to focus center over the grid */
+.grid-vignette {
+  background:
+    radial-gradient(120% 90% at 50% 40%, transparent 40%, var(--bg-page) 100%);
+}

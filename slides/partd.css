@@ -1,0 +1,215 @@
+/* ============================================================
+   partd.css — additional slide-type layouts for the full
+   Part D presentation. Builds on styles.css + slides.css tokens.
+   ============================================================ */
+
+/* ---- shared chart panel (used by all new chart slides) ---- */
+.panel {
+  background: var(--surface-card);
+  border: 1px solid var(--border-card);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-card);
+  padding: 22px 24px 18px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.panel .ptitle { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 8px; }
+.panel .ptitle .t { font-size: var(--fs-label); font-weight: var(--w-semibold); color: var(--text-secondary); }
+.panel .ptitle .n { font-size: var(--fs-micro); color: var(--text-muted); letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; }
+.panel .plot { flex: 1; min-height: 0; }
+.panel .plot svg { width: 100%; height: 100%; display: block; }
+
+/* compact observation bullets reused on several slides */
+.obs2 { display: flex; flex-direction: column; gap: 14px; }
+.obs2 .ob { display: flex; gap: 12px; align-items: flex-start; }
+.obs2 .ob .mk { flex: 0 0 auto; width: 20px; height: 3px; border-radius: 999px; margin-top: 10px; background: var(--accent-ai); }
+.obs2 .ob.econ .mk { background: var(--accent-econ); }
+.obs2 .ob.pos .mk { background: var(--accent-positive); }
+.obs2 .ob.neg .mk { background: var(--accent-negative); }
+.obs2 .ob p { font-size: 17px; line-height: var(--lh-normal); color: var(--text-body); }
+.obs2 .ob b { color: var(--text-heading); font-weight: var(--w-bold); }
+
+/* small stat chips (central-tendency / spread strips) */
+.statchips { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px 22px; margin-top: 6px; }
+.statchips .sc { display: flex; flex-direction: column; gap: 1px; }
+.statchips .sc .v { font-family: var(--font-data); font-weight: var(--w-data); font-size: 26px; letter-spacing: var(--ls-tight); color: var(--text-heading); font-variant-numeric: tabular-nums; }
+.statchips .sc .l { font-size: 12px; color: var(--text-muted); letter-spacing: 0.04em; text-transform: uppercase; }
+
+/* ============================================================
+   QUESTION + HYPOTHESIS
+   ============================================================ */
+.slide--question { justify-content: center; }
+.slide--question .accent-line { margin: 26px 0; }
+.slide--question h1 { font-size: 56px; max-width: 20ch; }
+.slide--question .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 40px; }
+.slide--question .qcard { padding: 24px 26px; border-radius: var(--r-md); border: 1px solid var(--border-card); background: var(--surface-card); }
+.slide--question .qcard.hyp { background: var(--fill-econ); border-color: rgba(245,158,11,0.25); }
+.slide--question .qcard .k { font-size: var(--fs-micro); letter-spacing: var(--ls-eyebrow); text-transform: uppercase; color: var(--text-muted); margin-bottom: 10px; }
+.slide--question .qcard.hyp .k { color: var(--accent-econ-soft); }
+.slide--question .qcard p { font-size: 19px; line-height: var(--lh-normal); color: var(--text-body); }
+.slide--question .qcard p b { color: var(--text-heading); font-weight: var(--w-bold); }
+
+/* ============================================================
+   PROSE — importance / justification (lead + supporting points)
+   ============================================================ */
+.slide--prose { padding-bottom: 56px; }
+.slide--prose h1 { font-size: var(--fs-h1); margin: 14px 0 0; }
+.slide--prose .lead { font-size: var(--fs-lead); color: var(--text-secondary); margin: 22px 0 30px; max-width: 60ch; }
+.slide--prose .points { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 48px; }
+.slide--prose .pt { display: flex; flex-direction: column; gap: 7px; padding-left: 18px; border-left: var(--bw-accent) solid var(--accent-ai); }
+.slide--prose .pt:nth-child(2) { border-color: var(--accent-econ); }
+.slide--prose .pt:nth-child(3) { border-color: var(--accent-positive); }
+.slide--prose .pt:nth-child(4) { border-color: var(--accent-negative); }
+.slide--prose .pt h3 { font-size: var(--fs-h3); }
+.slide--prose .pt p { font-size: 17px; line-height: var(--lh-normal); color: var(--text-secondary); }
+.cite { color: var(--text-muted); font-size: 0.82em; }
+.cite::before { content: "("; }
+.cite::after { content: ")"; }
+
+/* ============================================================
+   TERMS / VARIABLES grid
+   ============================================================ */
+.slide--terms { padding-bottom: 56px; }
+.slide--terms h1 { font-size: var(--fs-h1); margin: 14px 0 28px; }
+.slide--terms .termgrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px 26px; }
+.slide--terms .term { display: grid; grid-template-columns: 150px 1fr; gap: 18px; padding: 16px 0; border-top: 1px solid var(--line-soft); align-items: start; }
+.slide--terms .term .name { font-weight: var(--w-bold); color: var(--text-heading); font-size: 18px; }
+.slide--terms .term .name .u { display: block; font-size: 12px; font-weight: var(--w-medium); color: var(--accent-ai); letter-spacing: 0.04em; margin-top: 4px; text-transform: uppercase; }
+.slide--terms .term.econ .name .u { color: var(--accent-econ); }
+.slide--terms .term.pos .name .u { color: var(--accent-positive); }
+.slide--terms .term p { font-size: 15.5px; line-height: var(--lh-normal); color: var(--text-secondary); }
+
+/* ============================================================
+   DATASET overview — variable cards + sources
+   ============================================================ */
+.slide--data { padding-bottom: 56px; }
+.slide--data h1 { font-size: var(--fs-h1); margin: 14px 0 26px; }
+.slide--data .grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 36px; flex: 1; min-height: 0; }
+.slide--data .vars { display: flex; flex-direction: column; gap: 14px; }
+.slide--data .vcard { display: grid; grid-template-columns: 110px 1fr; gap: 18px; align-items: center; padding: 16px 20px; border-radius: var(--r-md); border: 1px solid var(--border-card); background: var(--surface-card); border-top: 2px solid var(--accent-ai); }
+.slide--data .vcard.econ { border-top-color: var(--accent-econ); }
+.slide--data .vcard.pos { border-top-color: var(--accent-positive); }
+.slide--data .vcard .role { font-size: 11px; letter-spacing: var(--ls-eyebrow); text-transform: uppercase; color: var(--text-muted); }
+.slide--data .vcard .nm { font-size: 18px; font-weight: var(--w-bold); color: var(--text-heading); margin-top: 2px; }
+.slide--data .vcard .src { font-size: 14px; color: var(--text-secondary); }
+.slide--data .vcard .u { font-size: 12px; color: var(--accent-ai); font-weight: var(--w-semibold); text-transform: uppercase; letter-spacing: 0.04em; }
+.slide--data .vcard.econ .u { color: var(--accent-econ); }
+.slide--data .vcard.pos .u { color: var(--accent-positive); }
+.slide--data .meta { display: flex; flex-direction: column; gap: 16px; padding: 22px 24px; border-radius: var(--r-md); border: 1px solid var(--border-card); background: var(--bg-panel); }
+.slide--data .meta .mh { font-size: var(--fs-micro); letter-spacing: var(--ls-eyebrow); text-transform: uppercase; color: var(--text-muted); }
+.slide--data .meta .row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; border-bottom: 1px solid var(--line-faint); padding-bottom: 12px; }
+.slide--data .meta .row:last-child { border-bottom: 0; padding-bottom: 0; }
+.slide--data .meta .row .k { font-size: 14px; color: var(--text-secondary); }
+.slide--data .meta .row .v { font-size: 15px; color: var(--text-heading); font-weight: var(--w-semibold); font-variant-numeric: tabular-nums; text-align: right; }
+
+/* ============================================================
+   DISTRIBUTION slide — left text+stats, right chart panel
+   ============================================================ */
+.slide--dist { display: grid; grid-template-columns: 36% 1fr; gap: var(--slide-gutter); padding-bottom: 56px; }
+.slide--dist .left { display: flex; flex-direction: column; }
+.slide--dist .left h1 { font-size: var(--fs-h1); margin: 12px 0 0; line-height: var(--lh-snug); }
+.slide--dist .left .obs2 { margin-top: 22px; }
+.slide--dist .left .statchips { margin-top: auto; padding-top: 22px; }
+.slide--dist .panel { min-height: 0; }
+
+/* ============================================================
+   REGRESSION / BIG CHART slide — same split, chart-dominant
+   ============================================================ */
+.slide--reg { display: grid; grid-template-columns: 35% 1fr; gap: var(--slide-gutter); padding-bottom: 56px; }
+.slide--reg .left { display: flex; flex-direction: column; }
+.slide--reg .left h1 { font-size: var(--fs-h1); margin: 12px 0 0; line-height: var(--lh-snug); }
+.slide--reg .left .eq { margin-top: 22px; padding: 14px 18px; border-radius: var(--r-sm); background: var(--bg-panel); border: 1px solid var(--border-card); font-family: var(--font-data); font-size: 19px; color: var(--text-heading); letter-spacing: var(--ls-snug); }
+.slide--reg .left .eq .muted { color: var(--text-muted); font-family: var(--font-body); font-size: 13px; display: block; margin-top: 6px; letter-spacing: 0; }
+.slide--reg .left .obs2 { margin-top: 22px; }
+.slide--reg .left .rstat { display: flex; gap: 30px; margin-top: auto; padding-top: 20px; }
+.slide--reg .left .rstat .s .v { font-family: var(--font-data); font-weight: var(--w-data); font-size: 40px; letter-spacing: var(--ls-tight); font-variant-numeric: tabular-nums; }
+.slide--reg .left .rstat .s .l { font-size: 12px; color: var(--text-muted); letter-spacing: 0.04em; text-transform: uppercase; }
+
+/* ============================================================
+   OUTLIER SENSITIVITY slide
+   ============================================================ */
+.slide--sens { padding-bottom: 56px; }
+.slide--sens h1 { font-size: var(--fs-h1); margin: 14px 0 8px; }
+.slide--sens .sub { font-size: var(--fs-lead); color: var(--text-secondary); margin-bottom: 28px; max-width: 70ch; }
+.slide--sens .scen { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; flex: 1; min-height: 0; }
+.slide--sens .scard { display: flex; flex-direction: column; gap: 10px; padding: 22px 24px; border-radius: var(--r-md); border: 1px solid var(--border-card); background: var(--surface-card); }
+.slide--sens .scard.hi { border-color: rgba(52,211,153,0.3); background: var(--fill-positive); }
+.slide--sens .scard .rh { font-size: var(--fs-micro); letter-spacing: var(--ls-eyebrow); text-transform: uppercase; color: var(--text-muted); }
+.slide--sens .scard .rv { font-family: var(--font-data); font-weight: var(--w-data); font-size: 58px; line-height: 1; letter-spacing: var(--ls-tight); font-variant-numeric: tabular-nums; color: var(--text-heading); }
+.slide--sens .scard.hi .rv { color: var(--accent-positive); }
+.slide--sens .scard .rl { font-size: 15px; color: var(--text-secondary); line-height: var(--lh-snug); }
+.slide--sens .scard .mini { margin-top: auto; height: 120px; border-radius: var(--r-sm); background: var(--bg-panel); border: 1px solid var(--line-faint); padding: 8px; }
+.slide--sens .scard .mini svg { width: 100%; height: 100%; display: block; }
+
+/* ============================================================
+   INTERPOLATION / EXTRAPOLATION worked example
+   ============================================================ */
+.slide--interp { display: grid; grid-template-columns: 40% 1fr; gap: var(--slide-gutter); padding-bottom: 56px; }
+.slide--interp .left { display: flex; flex-direction: column; }
+.slide--interp .left h1 { font-size: var(--fs-h1); margin: 12px 0 18px; line-height: var(--lh-snug); }
+.slide--interp .work { display: flex; flex-direction: column; gap: 14px; }
+.slide--interp .step { padding: 14px 18px; border-radius: var(--r-sm); border: 1px solid var(--border-card); background: var(--surface-card); }
+.slide--interp .step.in { border-left: var(--bw-accent) solid var(--accent-positive); }
+.slide--interp .step.ex { border-left: var(--bw-accent) solid var(--accent-negative); }
+.slide--interp .step .lab { font-size: 12px; letter-spacing: var(--ls-eyebrow); text-transform: uppercase; color: var(--text-muted); margin-bottom: 6px; }
+.slide--interp .step .calc { font-family: var(--font-data); font-size: 17px; color: var(--text-heading); font-variant-numeric: tabular-nums; letter-spacing: var(--ls-snug); }
+.slide--interp .step .calc .res { color: var(--accent-positive); }
+.slide--interp .step.ex .calc .res { color: var(--accent-negative); }
+.slide--interp .caution { margin-top: 16px; font-size: 15px; color: var(--text-secondary); line-height: var(--lh-normal); }
+.slide--interp .caution b { color: var(--text-heading); }
+
+/* ============================================================
+   WITH vs WITHOUT OUTLIERS — two side-by-side chart panels
+   ============================================================ */
+.slide--vs { padding-bottom: 56px; }
+.slide--vs h1 { font-size: var(--fs-h1); margin: 12px 0 22px; }
+.slide--vs .vsgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; flex: 1; min-height: 0; }
+.slide--vs .vspanel { display: flex; flex-direction: column; min-height: 0; background: var(--surface-card); border: 1px solid var(--border-card); border-radius: var(--r-md); box-shadow: var(--shadow-card); padding: 20px 22px 16px; border-top: 2px solid var(--accent-ai); }
+.slide--vs .vspanel.hi { border-top-color: var(--accent-positive); }
+.slide--vs .vspanel .ptitle { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 6px; }
+.slide--vs .vspanel .ptitle .t { font-size: var(--fs-label); font-weight: var(--w-semibold); color: var(--text-secondary); }
+.slide--vs .vspanel .ptitle .n { font-size: var(--fs-micro); color: var(--text-muted); letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; }
+.slide--vs .vspanel .plot { flex: 1; min-height: 0; }
+.slide--vs .vspanel .plot svg { width: 100%; height: 100%; display: block; }
+.slide--vs .vsfoot { display: flex; align-items: center; gap: 22px; margin-top: 8px; padding-top: 12px; border-top: 1px solid var(--line-faint); }
+.slide--vs .vsfoot .m { display: flex; flex-direction: column; gap: 1px; flex: 0 0 auto; }
+.slide--vs .vsfoot .m .v { font-family: var(--font-data); font-weight: var(--w-data); font-size: 30px; line-height: 1; letter-spacing: var(--ls-tight); color: var(--text-heading); font-variant-numeric: tabular-nums; }
+.slide--vs .vsfoot .m .l { font-size: 11px; color: var(--text-muted); letter-spacing: 0.06em; text-transform: uppercase; }
+.slide--vs .vsfoot .cap { font-size: 14px; line-height: var(--lh-snug); color: var(--text-secondary); }
+.slide--vs .vsfoot .cap b { color: var(--text-heading); }
+
+/* ============================================================
+   CAUSATION + hidden variables
+   ============================================================ */
+.slide--cause { padding-bottom: 56px; }
+.slide--cause h1 { font-size: var(--fs-h1); margin: 14px 0 26px; }
+.slide--cause .cgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.slide--cause .ccard { padding: 22px 24px; border-radius: var(--r-md); border: 1px solid var(--border-card); background: var(--surface-card); border-top: 2px solid var(--accent-ai); display: flex; flex-direction: column; gap: 10px; }
+.slide--cause .ccard:nth-child(2) { border-top-color: var(--accent-econ); }
+.slide--cause .ccard:nth-child(3) { border-top-color: var(--accent-negative); }
+.slide--cause .ccard .h { font-size: var(--fs-h3); color: var(--text-heading); font-family: var(--font-display); font-weight: var(--w-bold); letter-spacing: var(--ls-snug); }
+.slide--cause .ccard .flow { font-family: var(--font-data); font-size: 14px; color: var(--text-secondary); letter-spacing: 0.02em; }
+.slide--cause .ccard p { font-size: 15.5px; line-height: var(--lh-normal); color: var(--text-secondary); }
+.slide--cause .hidden { margin-top: 24px; padding: 18px 22px; border-radius: var(--r-md); background: var(--bg-panel); border: 1px solid var(--border-card); }
+.slide--cause .hidden .k { font-size: var(--fs-micro); letter-spacing: var(--ls-eyebrow); text-transform: uppercase; color: var(--accent-econ-soft); margin-bottom: 8px; }
+.slide--cause .hidden p { font-size: 16px; color: var(--text-secondary); line-height: var(--lh-normal); }
+.slide--cause .hidden b { color: var(--text-heading); }
+
+/* ============================================================
+   LIMITATIONS / VALIDITY grid
+   ============================================================ */
+.slide--limits { padding-bottom: 56px; }
+.slide--limits h1 { font-size: var(--fs-h1); margin: 14px 0 26px; }
+.slide--limits .lgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px 24px; }
+.slide--limits .lcard { padding: 18px 20px; border-radius: var(--r-md); border: 1px solid var(--border-card); background: var(--surface-card); display: flex; flex-direction: column; gap: 8px; }
+.slide--limits .lcard .h { display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: var(--w-bold); color: var(--text-heading); }
+.slide--limits .lcard .h .d { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-econ); flex: 0 0 auto; }
+.slide--limits .lcard p { font-size: 14.5px; line-height: var(--lh-normal); color: var(--text-secondary); }
+
+/* ============================================================
+   slide footer tag (running label on content slides)
+   ============================================================ */
+.slide .runfoot { position: absolute; left: var(--slide-safe); bottom: 26px; font-size: var(--fs-micro); letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-faint); }
+.slide .runfoot .tag { color: var(--accent-ai); }
+.slide .pageno { position: absolute; right: var(--slide-safe); bottom: 26px; font-size: var(--fs-micro); letter-spacing: 0.08em; color: var(--text-faint); font-variant-numeric: tabular-nums; }

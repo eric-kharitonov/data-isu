@@ -1,0 +1,195 @@
+/* ============================================================
+   SLIDE STYLES — sample-deck layouts built on the design tokens.
+   Each .slide fills its parent (deck_stage sizes the <section>;
+   standalone cards use a 1280x720 .frame). 60px safe-zone.
+   ============================================================ */
+
+.frame {
+  width: var(--slide-w);
+  height: var(--slide-h);
+  position: relative;
+  overflow: hidden;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg-page);
+  color: var(--text-body);
+  font-family: var(--font-body);
+  padding: var(--slide-safe);
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---- shared bits ---- */
+.slide .eyebrow {
+  font-size: var(--fs-micro);
+  font-weight: var(--w-semibold);
+  letter-spacing: var(--ls-eyebrow);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.slide h1 { font-family: var(--font-display); font-weight: var(--w-bold); letter-spacing: var(--ls-tight); line-height: var(--lh-tight); color: var(--text-heading); margin: 0; }
+.slide h2 { font-family: var(--font-display); font-weight: var(--w-bold); letter-spacing: var(--ls-snug); line-height: var(--lh-snug); color: var(--text-heading); margin: 0; font-size: var(--fs-h2); }
+.slide p { margin: 0; }
+
+.slide-footer {
+  position: absolute;
+  left: var(--slide-safe);
+  right: var(--slide-safe);
+  bottom: 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: var(--fs-micro);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+.slide-footer .tag { color: var(--accent-ai); }
+
+.accent-line { height: var(--bw-accent); width: 72px; border-radius: var(--r-pill); background: var(--accent-ai); border: 0; }
+
+/* ============================================================
+   TITLE SLIDE
+   ============================================================ */
+.slide--title { justify-content: center; }
+.slide--title .bg {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 52px 52px, 52px 52px;
+}
+.slide--title .bg::after {
+  content: ""; position: absolute; inset: 0;
+  background: radial-gradient(120% 80% at 30% 35%, transparent 35%, var(--bg-page) 95%);
+}
+.slide--title .inner { position: relative; max-width: 980px; }
+.slide--title .kicker { display: flex; align-items: center; gap: 14px; margin-bottom: 28px; }
+.slide--title .kicker .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent-ai); box-shadow: var(--glow-ai); }
+.slide--title h1 { font-size: var(--fs-display); max-width: 16ch; }
+.slide--title .sub { font-size: var(--fs-lead); color: var(--text-secondary); margin-top: 24px; font-weight: var(--w-medium); }
+.slide--title .meta { display: flex; gap: 40px; margin-top: 56px; }
+.slide--title .meta .item { display: flex; flex-direction: column; gap: 5px; }
+.slide--title .meta .k { font-size: var(--fs-micro); letter-spacing: var(--ls-eyebrow); text-transform: uppercase; color: var(--text-muted); }
+.slide--title .meta .v { font-size: var(--fs-label); color: var(--text-body); font-weight: var(--w-semibold); }
+
+/* ============================================================
+   SECTION HEADER SLIDE
+   ============================================================ */
+.slide--section { justify-content: center; }
+.slide--section .num { font-family: var(--font-data); font-weight: var(--w-data); font-size: 150px; line-height: 1; letter-spacing: var(--ls-tight); color: var(--accent-ai); font-variant-numeric: tabular-nums; }
+.slide--section .num .of { color: var(--text-faint); }
+.slide--section .accent-line { margin: 32px 0 28px; }
+.slide--section h1 { font-size: 64px; max-width: 18ch; }
+.slide--section .lead { font-size: var(--fs-lead); color: var(--text-secondary); margin-top: 22px; max-width: 60ch; }
+
+/* ============================================================
+   CHART SLIDE — left text column + right chart card
+   ============================================================ */
+.slide--chart { display: grid; grid-template-columns: 35% 1fr; gap: var(--slide-gutter); padding-bottom: 64px; }
+.slide--chart .left { display: flex; flex-direction: column; }
+.slide--chart .left h1 { font-size: var(--fs-h1); font-family: var(--font-display); letter-spacing: var(--ls-snug); line-height: var(--lh-snug); margin: 14px 0 0; }
+.slide--chart .obs { display: flex; flex-direction: column; gap: 16px; margin-top: 32px; }
+.slide--chart .obs .ob { display: flex; gap: 13px; align-items: flex-start; }
+.slide--chart .obs .ob .mk { flex: 0 0 auto; width: 22px; height: 3px; border-radius: 999px; margin-top: 11px; background: var(--accent-ai); }
+.slide--chart .obs .ob.econ .mk { background: var(--accent-econ); }
+.slide--chart .obs .ob.pos .mk { background: var(--accent-positive); }
+.slide--chart .obs .ob p { font-size: 18px; line-height: var(--lh-normal); color: var(--text-body); }
+.slide--chart .obs .ob b { color: var(--text-heading); font-weight: var(--w-bold); }
+.slide--chart .chartcard {
+  background: var(--surface-card);
+  border: 1px solid var(--border-card);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-card);
+  padding: 26px 28px 22px;
+  display: flex; flex-direction: column;
+}
+.slide--chart .chartcard .ctitle { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
+.slide--chart .chartcard .ctitle .t { font-size: var(--fs-label); font-weight: var(--w-semibold); color: var(--text-secondary); }
+.slide--chart .chartcard .ctitle .n { font-size: var(--fs-micro); color: var(--text-muted); letter-spacing: 0.08em; text-transform: uppercase; }
+.slide--chart svg { width: 100%; height: 100%; display: block; }
+
+/* chart legend */
+.legend { display: flex; gap: 22px; margin-top: 6px; }
+.legend .li { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-secondary); }
+.legend .li .sw { width: 11px; height: 11px; border-radius: 50%; }
+
+/* ============================================================
+   STAT CALLOUT SLIDE
+   ============================================================ */
+.slide--stat { justify-content: center; }
+.slide--stat .head { margin-bottom: 48px; max-width: 60ch; }
+.slide--stat .head h1 { font-size: var(--fs-h1); font-family: var(--font-display); letter-spacing: var(--ls-snug); line-height: var(--lh-snug); margin-top: 14px; }
+.slide--stat .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 36px; }
+.slide--stat .stat { display: flex; flex-direction: column; gap: 10px; border-left: 1px solid var(--line-soft); padding-left: 24px; }
+.slide--stat .stat .num { font-family: var(--font-data); font-weight: var(--w-data); font-size: 76px; line-height: 0.95; letter-spacing: var(--ls-tight); font-variant-numeric: tabular-nums; }
+.slide--stat .stat .lab { font-size: var(--fs-micro); letter-spacing: var(--ls-eyebrow); text-transform: uppercase; color: var(--text-muted); }
+.slide--stat .stat .sub { font-size: var(--fs-label); color: var(--text-secondary); margin-top: 2px; }
+
+/* ============================================================
+   TWO-COLUMN COMPARISON SLIDE
+   ============================================================ */
+.slide--compare { padding-bottom: 64px; }
+.slide--compare h1 { font-size: var(--fs-h1); font-family: var(--font-display); letter-spacing: var(--ls-snug); line-height: var(--lh-snug); margin: 14px 0 30px; }
+.slide--compare .cols { display: grid; grid-template-columns: 1fr 1px 1fr; gap: 40px; flex: 1; }
+.slide--compare .divider { background: var(--line-soft); }
+.slide--compare .col { display: flex; flex-direction: column; }
+.slide--compare .col .ctag { display: inline-flex; align-self: flex-start; }
+.slide--compare .col h2 { font-size: var(--fs-h3); margin: 16px 0 6px; }
+.slide--compare .col .desc { font-size: var(--fs-label); color: var(--text-secondary); margin-bottom: 22px; }
+.slide--compare .col .metric { display: flex; align-items: baseline; gap: 14px; margin-top: auto; }
+.slide--compare .col .metric .m { font-family: var(--font-data); font-weight: var(--w-data); font-size: 56px; line-height: 1; letter-spacing: var(--ls-tight); font-variant-numeric: tabular-nums; }
+.slide--compare .col .metric .ml { font-size: var(--fs-label); color: var(--text-muted); }
+.slide--compare .mini { background: var(--surface-card); border: 1px solid var(--border-card); border-radius: var(--r-md); padding: 18px; height: 200px; margin-bottom: 22px; }
+.slide--compare .mini svg { width: 100%; height: 100%; }
+
+/* ============================================================
+   TABLE SLIDE
+   ============================================================ */
+.slide--table { padding-bottom: 64px; }
+.slide--table .head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 22px; }
+.slide--table h1 { font-size: var(--fs-h1); font-family: var(--font-display); letter-spacing: var(--ls-snug); line-height: var(--lh-snug); margin-top: 12px; }
+.slide--table .legend-flags { display: flex; gap: 12px; align-items: center; }
+.slide--table .pill { display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px; border-radius: var(--r-pill); font-size: var(--fs-micro); font-weight: var(--w-semibold); letter-spacing: 0.06em; text-transform: uppercase; }
+.slide--table .pill .d { width: 7px; height: 7px; border-radius: 50%; }
+.slide--table table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.slide--table th { text-align: left; padding: 14px 18px; font-size: var(--fs-micro); font-weight: var(--w-semibold); letter-spacing: var(--ls-eyebrow); text-transform: uppercase; color: var(--text-muted); border-bottom: 1px solid var(--border-strong); }
+.slide--table td { padding: 14px 18px; font-size: 18px; color: var(--text-body); border-bottom: 1px solid var(--line-faint); }
+.slide--table th.num, .slide--table td.num { text-align: right; }
+.slide--table td.name { color: var(--text-heading); font-weight: var(--w-semibold); }
+.slide--table tr.alt td { background: var(--surface-inset); }
+.slide--table tr.flag-ai td { background: var(--fill-ai); color: var(--accent-ai-soft); font-weight: var(--w-semibold); }
+.slide--table tr.flag-ai td:first-child { box-shadow: inset 3px 0 0 var(--accent-ai); }
+.slide--table tr.flag-pos td { background: var(--fill-positive); color: var(--accent-positive); font-weight: var(--w-semibold); }
+.slide--table tr.flag-pos td:first-child { box-shadow: inset 3px 0 0 var(--accent-positive); }
+
+/* ============================================================
+   CONCLUSIONS SLIDE
+   ============================================================ */
+.slide--concl { padding-bottom: 64px; }
+.slide--concl h1 { font-size: var(--fs-h1); font-family: var(--font-display); letter-spacing: var(--ls-snug); line-height: var(--lh-snug); margin: 14px 0 30px; }
+.slide--concl .list { display: flex; flex-direction: column; gap: 20px; max-width: 1000px; }
+.slide--concl .item { display: flex; gap: 22px; align-items: baseline; }
+.slide--concl .item .n { font-family: var(--font-data); font-weight: var(--w-data); font-size: 34px; line-height: 1; color: var(--accent-ai); min-width: 44px; font-variant-numeric: tabular-nums; }
+.slide--concl .item:nth-child(2) .n { color: var(--accent-econ); }
+.slide--concl .item:nth-child(3) .n { color: var(--accent-positive); }
+.slide--concl .item:nth-child(4) .n { color: var(--accent-negative); }
+.slide--concl .item p { font-size: 21px; line-height: var(--lh-snug); color: var(--text-body); }
+.slide--concl .item p b { color: var(--text-heading); font-weight: var(--w-bold); }
+.slide--concl .ext { margin-top: 34px; padding: 18px 22px; border-left: var(--bw-accent) solid var(--accent-econ); background: var(--fill-econ); border-radius: 0 var(--r-sm) var(--r-sm) 0; max-width: 900px; }
+.slide--concl .ext .k { font-size: var(--fs-micro); letter-spacing: var(--ls-eyebrow); text-transform: uppercase; color: var(--accent-econ-soft); margin-bottom: 6px; }
+.slide--concl .ext p { font-size: var(--fs-label); color: var(--text-secondary); font-style: italic; }
+
+/* ============================================================
+   BIBLIOGRAPHY SLIDE
+   ============================================================ */
+.slide--bib h1 { font-size: var(--fs-h1); font-family: var(--font-display); letter-spacing: var(--ls-snug); line-height: var(--lh-snug); margin: 14px 0 28px; }
+.slide--bib .cols { column-count: 2; column-gap: 56px; }
+.slide--bib .ref { break-inside: avoid; margin-bottom: 16px; padding-left: 24px; text-indent: -24px; font-size: 14px; line-height: var(--lh-relaxed); color: var(--text-muted); }
+.slide--bib .ref .src { color: var(--text-secondary); }
