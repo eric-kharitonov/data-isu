@@ -286,7 +286,7 @@
         {x1:471,y1:0,x2:471,y2:8,stroke:C.axis,dash:'3 5',w:1}          // data boundary
       ],
       labels:[
-        {x:50,y:f(50),text:'interpolate → 2.57%',fill:C.line,dx:6,dy:-12,anchor:'start'},
+        {x:10,y:f(10),text:'interpolate → 2.51%',fill:C.line,dx:6,dy:-12,anchor:'start'},
         {x:1000,y:f(1000),text:'extrapolate → 4.14%',fill:C.line,dx:-6,dy:-12,anchor:'end'}
       ]
     });
